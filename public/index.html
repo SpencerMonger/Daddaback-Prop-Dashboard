@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accounting App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="root">
+    <h1>Accounting Dashboard</h1>
+    <div id="dashboard-metrics"></div>
+
+    <h2>Upload Quickbooks File</h2>
+    <form id="uploadForm" enctype="multipart/form-data">
+      <input type="file" name="quickbooksFile" id="quickbooksFile">
+      <button type="submit">Upload File</button>
+    </form>
+    <div id="uploadStatus"></div>
+
+    <h2>Properties</h2>
+    <form id="propertyForm">
+      <input type="text" id="propertyName" placeholder="Property Name" required>
+      <input type="text" id="propertyAddress" placeholder="Property Address" required>
+      <input type="text" id="propertyClassCode" placeholder="Class Code" required>
+      <button type="submit">Add Property</button>
+    </form>
+    <ul id="propertyList">
+      <!-- Properties will be dynamically loaded here by app.js -->
+    </ul>
+    
+    <h2>Enter Manual Transaction</h2>
+    <form id="manualTransactionForm">
+      <input type="text" id="transactionDescription" placeholder="Description" required>
+      <input type="number" id="transactionAmount" placeholder="Amount" step="0.01" required>
+      <select id="transactionType" required>
+        <option value="">Select Type</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <input type="date" id="transactionDate" required>
+      <input type="text" id="transactionPropertyId" placeholder="Property ID (e.g., property _id from list above)" required>
+      <input type="text" id="transactionClassCode" placeholder="Class Code" required>
+      <button type="submit">Add Transaction</button>
+    </form>
+    <div id="manualTransactionStatus"></div>
+
+    <h2>Transactions</h2>
+    <div id="transactionsList">Loading transactions...</div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html> 
